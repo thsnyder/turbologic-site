@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Turbo Logic</title>
 <meta name="claude:search" content="A one-page website for Turbo Logic, a small business consulting practice covering marketing, messaging, campaign ideation, AI, automation and operations. Visitors read the services, how an engagement works and who runs it, see fixed-price tiers from a paid diagnostic to projects and monthly support, then book a call. Black background with lime-to-yellow gradients, condensed headline type and an animated turbocharger illustration that turns busywork into time back. A consultant landing page or agency homepage.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -35,13 +38,14 @@ p{margin:0}
 /* nav */
 nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);border-bottom:1px solid #15161a;padding:12px max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.logo img{display:block;width:40px;height:40px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Antonio,sans-serif;font-weight:700;font-size:26px}
 .links{display:flex;gap:22px;margin-left:auto;align-items:center;flex-wrap:wrap}
 .links a{text-decoration:none;color:var(--soft);font-weight:500;font-size:15px}
 .links a:hover{color:#fff}
 .links .btn{color:#000;min-height:44px;padding:8px 18px}
 @media(max-width:760px){.links a:not(.btn){display:none}}
-@media(max-width:440px){nav .wrap{gap:12px;flex-wrap:nowrap}.logo{font-size:22px;gap:8px}.logo svg{width:28px;height:28px}.links .btn{padding:8px 14px;font-size:14px}}
+@media(max-width:440px){nav .wrap{gap:12px;flex-wrap:nowrap}.logo{font-size:22px;gap:8px}.logo img{width:32px;height:32px}.links .btn{padding:8px 14px;font-size:14px}}
 
 /* hero */
 .hero{position:relative;background:radial-gradient(60% 70% at 78% 45%,rgba(158,212,73,.16),transparent 70%),radial-gradient(40% 50% at 10% 100%,rgba(246,138,35,.12),transparent 70%),#000}
@@ -160,7 +164,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <nav>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Turbo Logic home">
-      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9ED449"/><stop offset="1" stop-color="#FEDB34"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="url(#lg)"/><path d="M20 8a12 12 0 1 1-11.3 8" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round"/><path d="M22.5 11 15 22h6l-2.5 8L26 18.5h-6z" fill="#000"/></svg>
+      <img src="logo.png" alt="" width="40" height="40">
       Turbo Logic
     </a>
     <div class="links">
