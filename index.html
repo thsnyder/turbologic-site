@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbo Logic</title>
+<meta name="claude:search" content="A one-page website for Turbo Logic, a small business consulting practice covering marketing, messaging, campaign ideation, AI, automation and operations. Visitors read the services, how an engagement works and who runs it, see fixed-price tiers from a paid diagnostic to projects and monthly support, then book a call. Black background with lime-to-yellow gradients, condensed headline type and an animated turbocharger illustration that turns busywork into time back. A consultant landing page or agency homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#111214;--line:#24262b;--ink:#fff;--soft:#b4b8c5;--lime:#9ED449;--sun:#FEDB34;--orange:#F68A23;--blue:#5C83EE;--grad:linear-gradient(45deg,#9ED449 0%,#FEDB34 100%)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,6.4vw,84px);letter-spacing:-.5px}
+h2{font-size:clamp(34px,4.4vw,56px)}
+h3{font-size:26px;font-weight:600}
+p{margin:0}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.go{background:var(--grad);color:#000}
+.ghost{border:1.5px solid #3a3d45;color:#fff}
+.ghost:hover{border-color:var(--lime)}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);border-bottom:1px solid #15161a;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Antonio,sans-serif;font-weight:700;font-size:26px}
+.links{display:flex;gap:22px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--soft);font-weight:500;font-size:15px}
+.links a:hover{color:#fff}
+.links .btn{color:#000;min-height:44px;padding:8px 18px}
+@media(max-width:760px){.links a:not(.btn){display:none}}
+@media(max-width:440px){nav .wrap{gap:12px;flex-wrap:nowrap}.logo{font-size:22px;gap:8px}.logo svg{width:28px;height:28px}.links .btn{padding:8px 14px;font-size:14px}}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(60% 70% at 78% 45%,rgba(158,212,73,.16),transparent 70%),radial-gradient(40% 50% at 10% 100%,rgba(246,138,35,.12),transparent 70%),#000}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .tag{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:999px;background:#15161a;border:1px solid var(--line);color:var(--soft);font-size:14px;margin-bottom:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(158,212,73,.2)}
+.hero h1{margin-bottom:22px}
+.hero .lead{margin-bottom:32px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* turbo animation */
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 1.6s linear infinite}
+.feed,.out{transform-box:fill-box;transform-origin:center}
+.feed{animation:feed 4.5s linear infinite;opacity:0}
+.out{animation:out 4.5s ease-out infinite;opacity:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes feed{0%{opacity:0;transform:translate(-20px,0) rotate(-8deg)}10%{opacity:1}60%{opacity:1}75%{opacity:0;transform:translate(150px,0) rotate(10deg) scale(.4)}100%{opacity:0}}
+@keyframes out{0%,35%{opacity:0;transform:translate(0,40px) scale(.4)}50%{opacity:1}90%{opacity:1;transform:translate(30px,-30px) scale(1)}100%{opacity:0;transform:translate(34px,-36px) scale(1)}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.feed,.out{opacity:1}html{scroll-behavior:auto}}
+
+/* pains */
+.pains{background:#0a0a0b;border-block:1px solid #15161a}
+.pains .wrap>p{margin-top:14px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:44px}
+.note{color:#111;padding:24px 22px 26px;border-radius:6px;font-weight:600;font-size:17px;line-height:1.45;box-shadow:0 14px 30px rgba(0,0,0,.5);transition:transform .25s}
+.note:nth-child(3n+1){background:var(--sun);transform:rotate(-1.6deg)}
+.note:nth-child(3n+2){background:var(--lime);transform:rotate(1.2deg)}
+.note:nth-child(3n){background:var(--orange);transform:rotate(-.6deg)}
+.note:hover{transform:rotate(0) scale(1.03)}
+.note small{display:block;font-weight:500;margin-top:10px;font-size:14px;opacity:.75}
+
+/* services */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#3d4a28;transform:translateY(-3px)}
+.card svg{width:56px;height:56px}
+.card p{color:var(--soft)}
+.card ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.card li{display:flex;gap:10px}
+.card li::before{content:"";flex:none;width:7px;height:7px;margin-top:9px;border-radius:50%;background:var(--lime)}
+.card.cta{background:var(--grad);color:#000;border:0;grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
+.card.cta>div{flex:1 1 340px;display:grid;gap:8px}
+.card.cta p{color:#1c1c1c}
+.card.cta .btn{background:#000;color:#fff}
+
+/* steps */
+.how{background:#0a0a0b;border-block:1px solid #15161a}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:48px;position:relative}
+.steps::before{content:"";position:absolute;top:27px;left:28px;right:28px;height:2px;background:repeating-linear-gradient(90deg,#3a3d45 0 10px,transparent 10px 18px)}
+.step{position:relative}
+.num{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#000;border:2px solid var(--lime);font-family:Antonio,sans-serif;font-weight:700;font-size:24px;color:var(--lime);margin-bottom:18px}
+.step:last-child .num{background:var(--grad);color:#000;border:0}
+.step h3{margin-bottom:8px}
+.step p{color:var(--soft);font-size:15.5px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{top:28px;bottom:28px;left:27px;right:auto;width:2px;height:auto;background:repeating-linear-gradient(180deg,#3a3d45 0 10px,transparent 10px 18px)}.step{padding-left:76px;min-height:56px}.num{position:absolute;left:0;top:0}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.badge{position:relative;aspect-ratio:1;max-width:420px;width:100%;margin:0 auto}
+.badge svg{position:absolute;inset:0;width:100%;height:100%}
+.ph{position:absolute;inset:19.5%;border-radius:50%;overflow:hidden;background:var(--grad);box-shadow:0 0 0 5px #9ED449,0 20px 50px rgba(158,212,73,.18)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.07)}
+.about h2{margin-bottom:20px}
+.about .lead+.lead{margin-top:14px}
+.built{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0}
+.built a{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.built a:hover{border-color:var(--lime)}
+.built b{display:block;font-family:Antonio,sans-serif;font-size:21px;font-weight:600}
+.built span{color:var(--soft);font-size:14px;line-height:1.4;display:block;margin-top:4px}
+.social{display:flex;gap:18px;flex-wrap:wrap;font-weight:500}
+.social a{color:var(--lime);text-decoration-thickness:1.5px;text-underline-offset:4px}
+@media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}.badge{max-width:300px}}
+@media(max-width:560px){.built{grid-template-columns:minmax(0,1fr)}}
+
+/* final */
+.final{background:var(--grad);color:#000}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.final p{font-size:19px;margin-top:16px;max-width:52ch;color:#1a1a1a}
+.final .box{background:#000;color:#fff;border-radius:26px;padding:30px;display:grid;gap:16px;transform:rotate(1.2deg);box-shadow:0 24px 50px rgba(0,0,0,.25)}
+.final .box p{color:var(--soft);font-size:15px;margin:0}
+.final .box .mail{font-weight:600;color:#fff;font-size:18px;word-break:break-all}
+@media(max-width:860px){.final .wrap{grid-template-columns:minmax(0,1fr)}.final .box{transform:none}}
+/* pricing */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;align-items:stretch}
+.tier{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:30px 28px;display:flex;flex-direction:column;gap:14px;position:relative}
+.tier .kind{color:var(--soft);font-size:15px;font-weight:500}
+.tier .price{font-family:Antonio,sans-serif;font-weight:700;font-size:54px;line-height:1.15}
+.tier .price small{font-family:Inter,sans-serif;font-size:15px;font-weight:500;color:var(--soft);margin-left:4px}
+.tier .from{font-size:14px;color:var(--soft);margin-bottom:-8px}
+.tier>p{color:var(--soft)}
+.tier ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:15px;flex:1}
+.tier li{display:flex;gap:10px}
+.tier li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.tier .btn{justify-content:center;margin-top:6px}
+.tier.hot{background:linear-gradient(#111214,#111214) padding-box,var(--grad) border-box;border:2px solid transparent;transform:translateY(-10px)}
+.tier.hot .price{display:inline-block;align-self:start;padding:.04em .12em .08em 0;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.flag{position:absolute;top:-14px;right:22px;background:var(--orange);color:#000;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;transform:rotate(3deg)}
+.credit{background:#1b1d21;border-radius:12px;padding:10px 12px;font-size:14px;color:#fff}
+.credit b{color:var(--sun)}
+.math{margin-top:40px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:#0d0e10;border:1px dashed #3a3d45;border-radius:22px;padding:24px 28px}
+.math .big{font-family:Antonio,sans-serif;font-weight:700;font-size:clamp(40px,5vw,60px);line-height:1;color:var(--lime)}
+.math p{color:var(--soft)}
+.math p b{color:#fff}
+.fine{margin-top:18px;color:#7d8191;font-size:14px}
+@media(max-width:900px){.tiers{grid-template-columns:minmax(0,1fr)}.tier.hot{transform:none}.math{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(5vw,16px);color:#7d8191;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Turbo Logic home">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9ED449"/><stop offset="1" stop-color="#FEDB34"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="url(#lg)"/><path d="M20 8a12 12 0 1 1-11.3 8" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round"/><path d="M22.5 11 15 22h6l-2.5 8L26 18.5h-6z" fill="#000"/></svg>
+      Turbo Logic
+    </a>
+    <div class="links">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About Tom</a>
+      <a class="btn go" href="https://cal.com/turbo-logic/25min">Book a call</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag"><span class="dot"></span>Consulting for small businesses, by Tom Snyder</span>
+      <h1>Grow your business. Win back your time.</h1>
+      <p class="lead">Turbo Logic helps small business owners untangle the hard stuff — marketing, messaging, campaign ideas, AI, automation and day-to-day operations — so the business runs better and you stop working nights to keep it moving.</p>
+      <div class="ctas">
+        <a class="btn go" href="https://cal.com/turbo-logic/25min">Book a free 25-minute call
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn ghost" href="#services">See what I help with</a>
+      </div>
+    </div>
+
+    <svg viewBox="0 -30 620 500" role="img" aria-label="Illustration: busywork like invoices, follow-ups and social posts feeds into a turbocharger and comes out as more leads, a clearer message and hours back">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9ED449"/><stop offset="1" stop-color="#FEDB34"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2f36"/><stop offset="1" stop-color="#121317"/></linearGradient>
+        <linearGradient id="pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f48"/><stop offset=".45" stop-color="#22252b"/><stop offset="1" stop-color="#121317"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#FEDB34" stop-opacity=".55"/><stop offset="1" stop-color="#9ED449" stop-opacity="0"/></radialGradient>
+      </defs>
+
+      <!-- floor shadow -->
+      <ellipse cx="320" cy="430" rx="230" ry="18" fill="#000" opacity=".7"/>
+      <ellipse cx="320" cy="430" rx="160" ry="10" fill="#9ED449" opacity=".08"/>
+
+      <!-- sparkles -->
+      <g fill="#FEDB34">
+        <path class="bob" d="M560 70l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/>
+        <path class="bob" style="animation-delay:-1.2s" d="M90 90l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".7"/>
+        <path class="bob" style="animation-delay:-2s" d="M590 330l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#F68A23"/>
+      </g>
+
+      <!-- inlet pipe -->
+      <rect x="40" y="240" width="200" height="64" rx="10" fill="url(#pipe)"/>
+      <rect x="40" y="240" width="200" height="6" rx="3" fill="#555a66" opacity=".7"/>
+      <rect x="28" y="232" width="26" height="80" rx="8" fill="#2c2f36" stroke="#3d4149"/>
+      <text x="138" y="334" text-anchor="middle" fill="#b4b8c5" font-family="Inter,sans-serif" font-size="15" font-weight="500">busywork in</text>
+
+      <!-- outlet pipe going up-right -->
+      <path d="M400 150 L470 150 Q500 150 500 120 L500 90" fill="none" stroke="url(#pipe)" stroke-width="58" stroke-linejoin="round"/>
+      <path d="M400 150 L470 150 Q500 150 500 120 L500 90" fill="none" stroke="#9ED449" stroke-width="58" stroke-linejoin="round" opacity=".12"/>
+      <rect x="464" y="62" width="72" height="24" rx="7" fill="#2c2f36" stroke="#3d4149"/>
+      <circle cx="500" cy="60" r="70" fill="url(#glow)"/>
+
+      <!-- turbo housing: round body with a tangent outlet -->
+      <g>
+        <rect x="300" y="108" width="108" height="72" rx="6" fill="url(#g1)"/>
+        <rect x="300" y="108" width="108" height="6" rx="3" fill="#fff" opacity=".35"/>
+        <circle cx="312" cy="240" r="132" fill="url(#g1)"/>
+        <path d="M186 240 A126 126 0 0 1 312 114" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/>
+        <path d="M438 240 A126 126 0 0 1 312 366" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="10" stroke-linecap="round"/>
+        <!-- inner volute -->
+        <circle cx="312" cy="240" r="104" fill="#0d0e10"/>
+        <circle cx="312" cy="240" r="104" fill="none" stroke="#000" stroke-width="6" opacity=".4"/>
+        <circle cx="312" cy="240" r="92" fill="url(#g2)"/>
+        <!-- bolts -->
+        <g fill="#0d0e10" opacity=".55">
+          <circle cx="229" cy="157" r="6"/><circle cx="395" cy="157" r="6"/><circle cx="395" cy="323" r="6"/><circle cx="229" cy="323" r="6"/>
+        </g>
+        <!-- impeller -->
+        <g class="spin">
+          <circle cx="312" cy="240" r="84" fill="none"/>
+          <g fill="#FEDB34">
+            <path d="M312 240 C318 200 340 172 370 160 C352 186 340 212 330 244 Z"/>
+            <path d="M312 240 C318 200 340 172 370 160 C352 186 340 212 330 244 Z" transform="rotate(60 312 240)"/>
+            <path d="M312 240 C318 200 340 172 370 160 C352 186 340 212 330 244 Z" transform="rotate(120 312 240)"/>
+            <path d="M312 240 C318 200 340 172 370 160 C352 186 340 212 330 244 Z" transform="rotate(180 312 240)"/>
+            <path d="M312 240 C318 200 340 172 370 160 C352 186 340 212 330 244 Z" transform="rotate(240 312 240)"/>
+            <path d="M312 240 C318 200 340 172 370 160 C352 186 340 212 330 244 Z" transform="rotate(300 312 240)"/>
+          </g>
+          <g fill="#9ED449" opacity=".85">
+            <path d="M312 240 C300 212 300 186 312 168 C318 192 322 214 322 240 Z" transform="rotate(30 312 240)"/>
+            <path d="M312 240 C300 212 300 186 312 168 C318 192 322 214 322 240 Z" transform="rotate(90 312 240)"/>
+            <path d="M312 240 C300 212 300 186 312 168 C318 192 322 214 322 240 Z" transform="rotate(150 312 240)"/>
+            <path d="M312 240 C300 212 300 186 312 168 C318 192 322 214 322 240 Z" transform="rotate(210 312 240)"/>
+            <path d="M312 240 C300 212 300 186 312 168 C318 192 322 214 322 240 Z" transform="rotate(270 312 240)"/>
+            <path d="M312 240 C300 212 300 186 312 168 C318 192 322 214 322 240 Z" transform="rotate(330 312 240)"/>
+          </g>
+          <circle cx="312" cy="240" r="20" fill="#1b1d21" stroke="#FEDB34" stroke-width="3"/>
+        </g>
+        <circle cx="312" cy="240" r="6" fill="#FEDB34"/>
+      </g>
+
+      <!-- busywork cards flying in -->
+      <g font-family="Inter,sans-serif" font-size="15" font-weight="600">
+        <g class="feed"><rect x="40" y="252" width="96" height="40" rx="8" fill="#fff"/><text x="88" y="277" text-anchor="middle" fill="#111">Invoices</text></g>
+        <g class="feed" style="animation-delay:-1.5s"><rect x="30" y="252" width="104" height="40" rx="8" fill="#FEDB34"/><text x="82" y="277" text-anchor="middle" fill="#111">Follow-ups</text></g>
+        <g class="feed" style="animation-delay:-3s"><rect x="36" y="252" width="108" height="40" rx="8" fill="#F68A23"/><text x="90" y="277" text-anchor="middle" fill="#111">Social posts</text></g>
+      </g>
+
+      <!-- results flying out -->
+      <g font-family="Inter,sans-serif" font-size="14" font-weight="700">
+        <g class="out"><rect x="470" y="22" width="92" height="36" rx="18" fill="#9ED449"/><text x="516" y="45" text-anchor="middle" fill="#111">More leads</text></g>
+        <g class="out" style="animation-delay:-1.5s"><rect x="455" y="22" width="114" height="36" rx="18" fill="#FEDB34"/><text x="512" y="45" text-anchor="middle" fill="#111">Clear message</text></g>
+        <g class="out" style="animation-delay:-3s"><rect x="466" y="22" width="98" height="36" rx="18" fill="#fff"/><text x="515" y="45" text-anchor="middle" fill="#111">Hours back</text></g>
+      </g>
+      <text x="585" y="150" text-anchor="end" fill="#b4b8c5" font-family="Inter,sans-serif" font-size="15" font-weight="500">time back out</text>
+    </svg>
+  </div>
+</header>
+
+<section class="band pains" aria-labelledby="pains-h">
+  <div class="wrap">
+    <h2 id="pains-h">Sound familiar?</h2>
+    <p class="lead">Small business owners wear every hat. A few of the ones I help take off:</p>
+    <div class="notes">
+      <div class="note">“I know we need to market, but I don't know what's actually working.”<small>Marketing without a plan</small></div>
+      <div class="note">“I can't explain what we do in one sentence — and neither can my website.”<small>Messaging that doesn't land</small></div>
+      <div class="note">“Everyone says use AI. I don't know where to start, or what's hype.”<small>AI overwhelm</small></div>
+      <div class="note">“I copy the same info into four different tools every single week.”<small>Manual, repeatable work</small></div>
+      <div class="note">“Everything runs through me, so nothing moves when I'm busy.”<small>The owner bottleneck</small></div>
+      <div class="note">“I started this business for freedom. Now I'm working Sunday nights.”<small>Time you'll never get back</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="svc-h">What I help with</h2>
+        <p class="lead" style="margin-top:14px">Six areas, one goal: a business that grows without eating your whole week.</p>
+      </div>
+      <a class="btn ghost" href="https://cal.com/turbo-logic/25min">Talk it through</a>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="band how" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">How working together works</h2>
+    <p class="lead" style="margin-top:14px">No 80-page decks. We find the problem that matters most, fix it, and make sure it stays fixed.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band" id="pricing" aria-labelledby="price-h">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:0">
+      <div>
+        <h2 id="price-h">Simple, fixed pricing</h2>
+        <p class="lead" style="margin-top:14px">No hourly meter running. Start small, see the value, then go further when it makes sense. You get a fixed quote after our first call.</p>
+      </div>
+    </div>
+    <div class="tiers">
+      <article class="tier">
+        <span class="kind">Start here</span>
+        <h3>Turbo Tune-Up</h3>
+        <span class="from">Starting at</span>
+        <div class="price">$750</div>
+        <p>A one-to-two-week look at your marketing, message, tools and workflows, ending in a clear, prioritized plan.</p>
+        <ul>
+          <li>Review of your marketing, website and tool stack</li>
+          <li>Walkthrough of your weekly workflows</li>
+          <li>A prioritized action plan with quick wins</li>
+          <li>A 60-minute session to go through it together</li>
+        </ul>
+        <div class="credit"><b>Fully credited</b> toward any project booked within 30 days.</div>
+        <a class="btn ghost" href="https://cal.com/turbo-logic/25min">Book a Tune-Up call</a>
+      </article>
+      <article class="tier hot">
+        <span class="flag">Most popular</span>
+        <span class="kind">Fix the big thing</span>
+        <h3>Projects</h3>
+        <span class="from">Starting at</span>
+        <div class="price">$3,000</div>
+        <p>A fixed-scope project to solve one problem end to end. One price, agreed up front.</p>
+        <ul>
+          <li>Messaging overhaul and website copy</li>
+          <li>Campaign ideation and launch planning for ads or content</li>
+          <li>Automation builds across your CRM, forms, email and billing</li>
+          <li>AI assistants and workflows set up for your team</li>
+          <li>Documentation and training at hand-off</li>
+        </ul>
+        <a class="btn go" href="https://cal.com/turbo-logic/25min">Scope a project</a>
+      </article>
+      <article class="tier">
+        <span class="kind">Keep it running</span>
+        <h3>Fractional support</h3>
+        <span class="from">Starting at</span>
+        <div class="price">$2,000<small>/ month</small></div>
+        <p>Your part-time marketing and operations partner, for owners who want ongoing help without a full-time hire.</p>
+        <ul>
+          <li>A set number of hours or deliverables each month</li>
+          <li>Campaigns, content and automations, maintained</li>
+          <li>A monthly planning session and async support</li>
+          <li>Three-month minimum, then month to month</li>
+        </ul>
+        <a class="btn ghost" href="https://cal.com/turbo-logic/25min">Talk about support</a>
+      </article>
+    </div>
+    <div class="math">
+      <div class="big">5 hrs/wk</div>
+      <p>Here's how to think about it: if an automation saves you <b>5 hours a week</b>, that's about <b>250 hours a year</b>. At $100 an hour, that's roughly <b>$25,000 of your time</b>, so a $5,000 project pays for itself in about 10 weeks.</p>
+    </div>
+    <p class="fine">Projects: 50% to start, 50% on delivery. Monthly support is billed in advance. Software subscriptions are paid directly by you, so you own your accounts.</p>
+  </div>
+</section>
+
+<section class="band about" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="badge">
+    <div class="ph"><img src="tom.jpg" alt="Tom Snyder smiling, wearing red glasses and a white T-shirt" width="640" height="640"></div>
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <circle cx="200" cy="200" r="190" fill="none" stroke="#24262b" stroke-width="2" stroke-dasharray="4 10"/>
+      <g class="spin" style="animation-duration:40s">
+        <path id="ring" d="M200 200 m-150 0 a150 150 0 1 1 300 0 a150 150 0 1 1 -300 0" fill="none"/>
+        <text font-family="Inter,sans-serif" font-size="16" font-weight="600" fill="#b4b8c5" letter-spacing="1.5"><textPath href="#ring">marketing · messaging · campaigns · AI · automation · operations · </textPath></text>
+      </g>
+      <g transform="translate(-43 -27)"><circle cx="318" cy="302" r="30" fill="#F68A23" stroke="#000" stroke-width="5"/>
+      <path d="M318 286l4.5 10.5 11.5 1-8.7 7.6 2.6 11.2-9.9-6-9.9 6 2.6-11.2-8.7-7.6 11.5-1z" fill="#000"/></g>
+    </svg>
+    </div>
+    <div>
+      <h2 id="about-h">Hi, I'm Tom Snyder.</h2>
+      <p class="lead">I'm a marketer and entrepreneur, and Turbo Logic is my consulting practice. I love helping small businesses succeed — especially when the problem is tough, a little messy, and standing between the owner and their next stage of growth.</p>
+      <p class="lead">I don't just advise from the sidelines. I've built and run my own products, so I know what it's like to be the marketer, the operator and the person fixing the spreadsheet at midnight.</p>
+      <div class="built">
+        <a href="https://marketergems.com"><b>Marketer Gems</b><span>A twice-weekly newsletter for marketers</span></a>
+        <a href="https://marketertools.co"><b>Marketer Tools</b><span>Practical SaaS tools for real marketing problems</span></a>
+      </div>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/tom-p-snyder/">LinkedIn</a>
+        <a href="https://tomsnyder.blog">My personal site</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band final" id="contact" aria-labelledby="final-h">
+  <div class="wrap">
+    <div>
+      <h2 id="final-h">Let's take something off your plate.</h2>
+      <p>Tell me what's slowing your business down. In 25 minutes we'll figure out whether I can help, and you'll leave with at least one idea you can use either way.</p>
+    </div>
+    <div class="box">
+      <a class="btn go" href="https://cal.com/turbo-logic/25min" style="justify-content:center">Book a free 25-minute call</a>
+      <p>Prefer email? Write to me at</p>
+      <a class="mail" href="mailto:tom@turbologic.io">tom@turbologic.io</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Turbo Logic LLC</span>
+    <span>Marketing · Messaging · Campaigns · AI · Automation · Operations</span>
+  </div>
+</footer>
+
+<script>
+{
+  const ico = {
+    marketing:'<path d="M10 34V22l26-10v32L10 34z" fill="url(#ig)"/><rect x="4" y="22" width="8" height="12" rx="2" fill="#FEDB34"/><path d="M14 35l4 13h7l-3-11" fill="#9ED449"/><path d="M42 20c4 3 4 13 0 16M47 15c7 6 7 20 0 26" stroke="#F68A23" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    messaging:'<path d="M6 10h34a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H22l-10 9v-9H6a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z" transform="translate(4 0)" fill="url(#ig)"/><path d="M16 21h22M16 28h14" stroke="#000" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="44" r="6" fill="#F68A23"/>',
+    ai:'<rect x="10" y="12" width="36" height="32" rx="10" fill="url(#ig)"/><circle cx="22" cy="27" r="4" fill="#000"/><circle cx="34" cy="27" r="4" fill="#000"/><path d="M22 36h12" stroke="#000" stroke-width="3" stroke-linecap="round"/><path d="M28 12V5" stroke="#FEDB34" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="4" r="3.5" fill="#F68A23"/><path d="M10 26H5M51 26h-5" stroke="#9ED449" stroke-width="3" stroke-linecap="round"/>',
+    automation:'<circle cx="22" cy="30" r="13" fill="url(#ig)"/><circle cx="22" cy="30" r="5" fill="#000"/><g stroke="#9ED449" stroke-width="5" stroke-linecap="round"><path d="M22 12v4M22 44v4M4 30h4M36 30h4M9 17l3 3M32 40l3 3M9 43l3-3M32 20l3-3"/></g><circle cx="44" cy="16" r="9" fill="#F68A23"/><circle cx="44" cy="16" r="3.5" fill="#000"/>',
+    ideas:'<path d="M28 6a16 16 0 0 0-9 29c2 1.6 3 3.6 3 6h12c0-2.4 1-4.4 3-6A16 16 0 0 0 28 6z" fill="url(#ig)"/><rect x="22" y="44" width="12" height="4" rx="2" fill="#9ED449"/><rect x="24" y="50" width="8" height="4" rx="2" fill="#9ED449"/><path d="M24 30l4-10 4 10M25.5 26h5" stroke="#000" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 14l4 2M52 14l-4 2M6 30h4M50 30h-4" stroke="#F68A23" stroke-width="3" stroke-linecap="round"/>',
+    ops:'<rect x="8" y="8" width="40" height="42" rx="6" fill="url(#ig)"/><rect x="20" y="4" width="16" height="9" rx="3" fill="#F68A23"/><path d="M16 24l4 4 7-8M16 38l4 4 7-8" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 25h9M32 39h9" stroke="#000" stroke-width="3" stroke-linecap="round"/>'
+  };
+  const svc = [
+    ['marketing','Marketing','A marketing plan sized for a small team, focused on the channels that actually bring you customers.',['Channel and funnel review','Content and email programs that run without you','Simple reporting you can trust']],
+    ['messaging','Messaging','Say what you do so the right customers get it in seconds — on your site, in your pitch, everywhere.',['Positioning and value proposition','Website and sales copy','A one-page message guide for your team']],
+    ['ideas','Campaign ideation','Fresh, on-brand campaign ideas for paid ads or organic content, brainstormed together and turned into a plan you can launch.',['Brainstorm sessions around your offer and audience','Ad concepts, hooks and angles to test','A content calendar and launch plan']],
+    ['ai','AI','Cut through the hype and put AI to work on the jobs where it saves real hours, safely.',['AI opportunity audit','Assistants and workflows set up for your team','Training so everyone actually uses it']],
+    ['automation','Automation','Stop copying data between tools. Connect your systems so the routine work does itself.',['Map and remove repetitive tasks','Connect your CRM, email, forms and billing','Hand-offs, reminders and follow-ups on autopilot']],
+    ['ops','Small business operations','Get the business out of your head and into systems, so it runs when you step away.',['Processes and checklists that stick','Tool stack cleanup','Weekly rhythms for owners and teams']]
+  ];
+  const icon = k => `<svg viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9ED449"/><stop offset="1" stop-color="#FEDB34"/></linearGradient></defs>${ico[k]}</svg>`;
+  document.getElementById('cards').innerHTML = svc.map(([k,t,d,l]) =>
+    `<article class="card">${icon(k)}<h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`
+  ).join('') + `<article class="card cta"><div><h3>Not sure which one you need?</h3><p>That’s normal — most problems touch two or three of these. Bring the mess and we’ll sort out where to start.</p></div><a class="btn" href="https://cal.com/turbo-logic/25min">Book a free call</a></article>`;
+
+  const steps = [
+    ['Talk','A free 25-minute call. You tell me what’s frustrating; I ask a lot of questions.'],
+    ['Diagnose','I dig into your marketing, tools and workflows and find the few fixes that matter most.'],
+    ['Build','We put the fixes in place together — copy, campaigns, automations, AI tools, processes.'],
+    ['Hand off','Your team owns it, with docs and training. You get your time back.']
+  ];
+  document.getElementById('steps').innerHTML = steps.map(([t,d],i) =>
+    `<div class="step"><div class="num">${i+1}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
